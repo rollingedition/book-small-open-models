@@ -19,6 +19,9 @@ context = "message-routing"
 definition = "Customer messages to a bank land in one support queue, which this book calls the inbox."
 section = "route-a-message"
 
+[concepts.relations]
+prerequisite-of = ["router"]
+
 [[concepts]]
 id = "router"
 term = "router"
@@ -34,12 +37,20 @@ aliases = ["intent"]
 definition = "A team is a label the router can return, such as `card_arrival`, and it names where a message is sent, not the people who read it."
 section = "route-a-message"
 
+[concepts.relations]
+contrasts-with = ["support-staff"]
+part-of = ["banking77"]
+broader = ["https://rollingedition.com/concepts/supervised-learning/label"]
+
 [[concepts]]
 id = "support-staff"
 term = "support staff"
 context = "message-routing"
 definition = "The people who read messages are the bank's support staff, and a message the router cannot send on goes to one of them."
 section = "route-a-message"
+
+[concepts.relations]
+prerequisite-of = ["hand-off"]
 
 [[concepts]]
 id = "banking77"
@@ -80,7 +91,8 @@ section = "what-the-router-returns"
 example = "route-one-message"
 
 [concepts.relations]
-computed-from = ["confidence", "threshold"]
+computed-from = ["confidence", "threshold", "hand-off-rule"]
+prerequisite-of = ["hand-off"]
 
 [[concepts]]
 id = "token"
@@ -92,7 +104,8 @@ section = "what-the-router-returns"
 agrees = [{ book = "agent-harnesses", definition = "a token is a unit of one vocabulary, and the same text can split into different numbers of units under another" }]
 
 [concepts.relations]
-same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/semantic-search/token"]
+same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/semantic-search/token", "https://rollingedition.com/concepts/prompt-engineering/token"]
+prerequisite-of = ["tokenizer", "truncation"]
 
 [[concepts]]
 id = "dev-split"
@@ -105,6 +118,8 @@ example = "count-the-splits"
 [concepts.relations]
 contrasts-with = ["test-split"]
 same-as = ["https://rollingedition.com/concepts/artificial-intelligence/validation-split"]
+part-of = ["banking77"]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/dev-split"]
 
 [[concepts]]
 id = "hand-off"
@@ -115,6 +130,7 @@ section = "what-the-router-returns"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/ai-agents/handoff"]
+prerequisite-of = ["suggestion"]
 
 [[concepts]]
 id = "selective-classification"
@@ -156,7 +172,7 @@ example = "record-your-own-answers"
 agrees = [{ book = "language-models-from-the-ground-up", definition = "total log-probability, the sum of the logarithms of a text's token probabilities, where higher means likelier" }]
 
 [concepts.relations]
-computed-from = ["token"]
+computed-from = ["token", "log-probability"]
 
 [[concepts]]
 id = "hand-off-rule"
@@ -168,6 +184,8 @@ example = "route-one-message"
 
 [concepts.relations]
 computed-from = ["confidence", "threshold"]
+broader = ["selective-classification"]
+part-of = ["router-lib", "route"]
 
 [[concepts]]
 id = "placeholder-threshold"
@@ -178,6 +196,7 @@ section = "hand-off-the-unsure-messages"
 
 [concepts.relations]
 broader = ["threshold"]
+prerequisite-of = ["rough-router"]
 
 [[concepts]]
 id = "test-40"
@@ -197,6 +216,9 @@ context = "model-evaluation"
 definition = "Accuracy is the messages whose team equals the gold label, divided by all the messages in the sample."
 section = "score-the-router-on-a-fixed-sample"
 example = "route-recorded-answers"
+
+[concepts.relations]
+computed-from = ["team"]
 
 [[concepts]]
 id = "hand-off-rate"
@@ -220,6 +242,7 @@ example = "route-recorded-answers"
 
 [concepts.relations]
 contrasts-with = ["accuracy"]
+computed-from = ["kept-message"]
 
 [[concepts]]
 id = "smollm2-135m-instruct"
@@ -231,6 +254,8 @@ example = "unconstrained-first-try"
 
 [concepts.relations]
 part-of = ["smollm2"]
+broader = ["base-model"]
+contrasts-with = ["https://rollingedition.com/concepts/large-language-models/smollm2-360m-instruct"]
 
 [[concepts]]
 id = "stand-in"
@@ -240,6 +265,10 @@ aliases = ["Qwen3-4B-Instruct-2507"]
 definition = "This book doesn't call a hosted model, so it uses a stand-in, a larger open model: Qwen3-4B-Instruct-2507."
 section = "measure-the-routing-task"
 example = "baseline-measures"
+
+[concepts.relations]
+prerequisite-of = ["rough-router"]
+broader = ["generative-model", "https://rollingedition.com/concepts/search-and-recommendation/teacher-model"]
 
 [[concepts]]
 id = "test-split"
@@ -251,7 +280,8 @@ example = "count-the-splits"
 
 [concepts.relations]
 contrasts-with = ["dev-split"]
-close-to = ["https://rollingedition.com/concepts/artificial-intelligence/test-split"]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/test-split", "https://rollingedition.com/concepts/llm-evaluation/held-out", "https://rollingedition.com/concepts/prompt-engineering/held-out"]
+part-of = ["banking77"]
 
 [[concepts]]
 id = "test-200"
@@ -272,6 +302,7 @@ section = "three-measures-each-with-its-denominator"
 
 [concepts.relations]
 part-of = ["router"]
+computed-from = ["dev-split"]
 
 [[concepts]]
 id = "recording"
@@ -304,7 +335,7 @@ section = "the-baseline-from-recorded-answers"
 example = "baseline-measures"
 
 [concepts.relations]
-measured-from = ["test-1001"]
+measured-from = ["test-1001", "stand-in", "recording"]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/baseline"]
 
 [[concepts]]
@@ -325,6 +356,10 @@ context = "fine-tuning"
 definition = "A base model is the model an adapter is trained on: a model already pretrained on a large amount of text, which you adapt to one job."
 section = "the-candidates-and-what-we-keep"
 
+[concepts.relations]
+prerequisite-of = ["adapter"]
+part-of = ["router"]
+
 [[concepts]]
 id = "smollm2"
 term = "SmolLM2"
@@ -340,6 +375,7 @@ applies_to = ["huggingface_hub"]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/large-language-models/pinned-revision"]
+part-of = ["pins-file"]
 
 [[concepts]]
 id = "pins-file"
@@ -358,6 +394,7 @@ example = "load-both-models-offline"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/deep-learning/parameter"]
+part-of = ["adapter", "classification-head"]
 
 [[concepts]]
 id = "layer"
@@ -366,6 +403,9 @@ context = "large-language-models"
 definition = "a layer is one of the stacked blocks that a token passes through"
 section = "load-each-model-at-its-pinned-revision"
 example = "load-both-models-offline"
+
+[concepts.relations]
+prerequisite-of = ["lora"]
 
 [[concepts]]
 id = "router-prompt"
@@ -377,7 +417,9 @@ section = "measure-what-one-message-costs"
 example = "count-prompt-tokens"
 
 [concepts.relations]
-part-of = ["router"]
+part-of = ["router", "router-lib"]
+broader = ["https://rollingedition.com/concepts/search-and-recommendation/prompt"]
+prerequisite-of = ["raw-form"]
 
 [[concepts]]
 id = "tokenizer"
@@ -389,6 +431,7 @@ example = "count-prompt-tokens"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/natural-language-processing/tokenizer"]
+same-as = ["https://rollingedition.com/concepts/prompt-engineering/tokenizer"]
 
 [[concepts]]
 id = "classifier"
@@ -410,6 +453,7 @@ example = "count-forward-passes"
 
 [concepts.relations]
 contrasts-with = ["classifier"]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/large-language-model"]
 
 [[concepts]]
 id = "forward-pass"
@@ -420,6 +464,9 @@ definition = "the forward passes, each one call of the network"
 section = "measure-what-one-message-costs"
 example = "count-forward-passes"
 
+[concepts.relations]
+prerequisite-of = ["generative-model"]
+
 [[concepts]]
 id = "median"
 term = "median"
@@ -427,6 +474,10 @@ context = "model-evaluation"
 definition = "The median here is the lower of the two middle values, so it is a whole number of tokens."
 section = "measure-what-one-message-costs"
 example = "count-prompt-tokens"
+
+[concepts.relations]
+measured-from = ["router-prompt"]
+broader = ["https://rollingedition.com/concepts/llm-observability/percentile"]
 
 [[concepts]]
 id = "raw-form"
@@ -451,6 +502,7 @@ applies_to = ["transformers"]
 
 [concepts.relations]
 contrasts-with = ["raw-form"]
+computed-from = ["router-prompt", "https://rollingedition.com/concepts/prompt-engineering/chat-template"]
 
 [[concepts]]
 id = "free-decoding"
@@ -462,12 +514,17 @@ section = "why-free-text-fails"
 
 [concepts.relations]
 broader = ["greedy-decoding"]
+close-to = ["https://rollingedition.com/concepts/document-parsing/free-decoding"]
+contrasts-with = ["prefix-allowed-tokens-fn"]
 
 [[concepts]]
 id = "router-lib"
 term = "router_lib"
 definition = "`router_lib`, the book's shared module"
 section = "a-token-trie-allows-only-team-names"
+
+[concepts.relations]
+broader = ["https://rollingedition.com/concepts/data-engineering/shared-module"]
 
 [[concepts]]
 id = "token-trie"
@@ -479,7 +536,8 @@ section = "a-token-trie-allows-only-team-names"
 example = "constrained-decode-135m"
 
 [concepts.relations]
-computed-from = ["token"]
+computed-from = ["token", "team"]
+part-of = ["https://rollingedition.com/concepts/document-parsing/constrained-decoding"]
 
 [[concepts]]
 id = "prefix-allowed-tokens-fn"
@@ -492,6 +550,8 @@ applies_to = ["transformers"]
 
 [concepts.relations]
 implemented-by = [{ to = "transformers", versions = ">=5.0" }]
+computed-from = ["token-trie"]
+contrasts-with = ["https://rollingedition.com/concepts/document-parsing/grammar"]
 
 [[concepts]]
 id = "end-of-answer-token"
@@ -514,6 +574,7 @@ example = "label-scoring-prior"
 
 [concepts.relations]
 computed-from = ["log-probability"]
+contrasts-with = ["classification-head", "https://rollingedition.com/concepts/document-parsing/constrained-decoding"]
 
 [[concepts]]
 id = "log-probability"
@@ -535,6 +596,7 @@ example = "label-scoring-prior"
 
 [concepts.relations]
 computed-from = ["label-scoring"]
+broader = ["team"]
 
 [[concepts]]
 id = "prior"
@@ -546,6 +608,7 @@ example = "label-scoring-prior"
 
 [concepts.relations]
 computed-from = ["top-team"]
+contrasts-with = ["router"]
 
 [[concepts]]
 id = "classification-head"
@@ -557,6 +620,8 @@ section = "a-head-that-scores-the-teams"
 
 [concepts.relations]
 contrasts-with = ["message-routing/stand-in"]
+part-of = ["classifier"]
+broader = ["https://rollingedition.com/concepts/deep-learning/output-layer"]
 
 [[concepts]]
 id = "softmax"
@@ -568,6 +633,7 @@ wikidata = "Q7554146"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/deep-learning/softmax"]
+computed-from = ["classification-head"]
 
 [[concepts]]
 id = "confidence"
@@ -577,7 +643,7 @@ definition = "In this chapter, the confidence is the softmax probability of the 
 section = "a-head-that-scores-the-teams"
 
 [concepts.relations]
-computed-from = ["softmax"]
+computed-from = ["softmax", "forward-pass"]
 contrasts-with = ["message-routing/confidence"]
 
 [[concepts]]
@@ -614,7 +680,7 @@ definition = "In this book, the trained LoRA matrices are the adapter."
 section = "adapters-train-a-small-part-of-the-model"
 
 [concepts.relations]
-part-of = ["lora"]
+part-of = ["lora", "router"]
 
 [[concepts]]
 id = "lora-rank"
@@ -646,6 +712,9 @@ context = "model-evaluation"
 definition = "A uniform guess gives each team the same probability, one in 77, so its loss is the natural log of 77."
 section = "thirty-steps-are-not-enough"
 
+[concepts.relations]
+computed-from = ["team"]
+
 [[concepts]]
 id = "banking77-lora-v1"
 term = "banking77-lora-v1"
@@ -667,6 +736,10 @@ definition = "Guo et al. (2017) report that their networks are \"poorly calibrat
 section = "choose-the-threshold-on-dev"
 example = "calibration-bands-on-dev"
 
+[concepts.relations]
+measured-from = ["fine-tuning/confidence", "accuracy"]
+contrasts-with = ["https://rollingedition.com/concepts/artificial-intelligence/calibrated"]
+
 [[concepts]]
 id = "distillation"
 term = "distillation"
@@ -678,6 +751,7 @@ wikidata = "Q74253442"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/distillation"]
+prerequisite-of = ["banking77-distilled-v1"]
 
 [[concepts]]
 id = "soft-targets"
@@ -695,6 +769,7 @@ section = "what-distillation-copies"
 
 [concepts.relations]
 contrasts-with = ["soft-targets"]
+computed-from = ["greedy-decoding"]
 
 [[concepts]]
 id = "open-weights-licence"
@@ -702,6 +777,9 @@ term = "open-weights licence"
 aliases = ["open-weights license"]
 definition = "An open-weights licence such as Apache-2.0 governs the model's files"
 section = "a-teacher-whose-terms-allow-it"
+
+[concepts.relations]
+part-of = ["pins-file"]
 
 [[concepts]]
 id = "banking77-distilled-v1"
@@ -714,6 +792,8 @@ example = "student-recorded-adapter"
 
 [concepts.relations]
 broader = ["adapter"]
+computed-from = ["teacher-recording"]
+part-of = ["https://rollingedition.com/concepts/search-and-recommendation/student-model"]
 
 [[concepts]]
 id = "teacher-recording"
@@ -721,6 +801,9 @@ term = "teacher's recording"
 context = "fine-tuning"
 definition = "the teacher's recording, `teacher-labels/manifest.json`, which names the teacher's model and version, its settings and the rows it labelled"
 section = "train-the-student-on-the-teachers-labels"
+
+[concepts.relations]
+broader = ["recording"]
 
 [[concepts]]
 id = "agreement-with-teacher"
@@ -732,6 +815,7 @@ example = "student-recorded-adapter"
 
 [concepts.relations]
 contrasts-with = ["accuracy"]
+measured-from = ["banking77-distilled-v1", "test-200"]
 
 [[concepts]]
 id = "banking77-gold-1000-v1"
@@ -757,6 +841,7 @@ example = "teacher-agreement"
 
 [concepts.relations]
 contrasts-with = ["agreement-with-teacher"]
+measured-from = ["teacher-recording"]
 
 [[concepts]]
 id = "quantization"
@@ -778,6 +863,10 @@ aliases = ["nn.Linear"]
 definition = "A linear layer is a weight matrix that maps one vector to another."
 section = "one-call-to-quantize-the-linear-layers"
 example = "int8-layers-and-bytes"
+
+[concepts.relations]
+prerequisite-of = ["int8-weight-only-config"]
+part-of = ["router"]
 
 [[concepts]]
 id = "quantization-scale"
@@ -823,6 +912,7 @@ example = "int8-layers-and-bytes"
 
 [concepts.relations]
 computed-from = ["merge", "adapter"]
+contrasts-with = ["banking77-lora-v1"]
 
 [[concepts]]
 id = "merge"
@@ -836,6 +926,7 @@ applies_to = ["peft"]
 [concepts.relations]
 prerequisite-of = ["int8-copy"]
 implemented-by = [{ to = "peft", versions = ">=0.21" }]
+computed-from = ["adapter", "base-model"]
 
 [[concepts]]
 id = "changed-prediction-count"
@@ -847,6 +938,7 @@ example = "int8-changed-predictions"
 
 [concepts.relations]
 contrasts-with = ["accuracy"]
+measured-from = ["int8-copy", "test-200"]
 
 [[concepts]]
 id = "route"
@@ -856,6 +948,10 @@ definition = "A route is a function that a web framework calls when a request ar
 section = "one-route-that-returns-the-hand-off"
 example = "serve-route-testclient"
 
+[concepts.relations]
+part-of = ["router"]
+implemented-by = [{ to = "fastapi" }]
+
 [[concepts]]
 id = "intra-op-threads"
 term = "intra-op threads"
@@ -864,6 +960,10 @@ aliases = ["set_num_threads"]
 definition = "The `set_num_threads` setting covers the threads used inside one operation, the intra-op threads the documentation names."
 section = "load-the-model-once-at-startup"
 applies_to = ["torch"]
+
+[concepts.relations]
+implemented-by = [{ to = "torch" }]
+part-of = ["spawned-worker"]
 
 [[concepts]]
 id = "truncation"
@@ -891,6 +991,9 @@ context = "model-serving"
 definition = "A spawned worker is a new Python process."
 section = "what-goes-wrong-in-production"
 applies_to = ["uvicorn"]
+
+[concepts.relations]
+implemented-by = [{ to = "uvicorn" }]
 
 [[concepts]]
 id = "hand-off-watch"
@@ -926,6 +1029,7 @@ example = "handoff-windows"
 
 [concepts.relations]
 computed-from = ["hand-off-rate", "dev-baseline"]
+part-of = ["hand-off-watch"]
 
 [[concepts]]
 id = "handed-off-sample"
@@ -937,6 +1041,7 @@ section = "sample-handed-off-messages-for-people"
 
 [concepts.relations]
 contrasts-with = ["kept-message-sample"]
+measured-from = ["hand-off"]
 
 [[concepts]]
 id = "kept-message"
@@ -967,12 +1072,18 @@ definition = "The recorded answer of the stand-in, Qwen3-4B-Instruct-2507, may t
 section = "fall-back-to-a-person"
 example = "fallback-to-larger-model"
 
+[concepts.relations]
+computed-from = ["stand-in", "recording"]
+
 [[concepts]]
 id = "version-check"
 term = "version check"
 definition = "The version check pins the SHA-256 of each adapter's `manifest.json` in `examples/adapter-pins.json`, checks the output files and LoRA settings against the manifest, and `make_app` refuses to build on any mismatch or a moved base pin."
 section = "the-decisions-this-chapter-made"
 example = "adapter-manifest-check"
+
+[concepts.relations]
+computed-from = ["adapter", "pinned-revision"]
 
 [[concepts]]
 id = "hosted-bill"
@@ -981,6 +1092,9 @@ definition = "A hosted model's monthly bill is the number of messages times what
 formula = "hosted cost per month = messages × (input tokens × input price + output tokens × output price)"
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
+
+[concepts.relations]
+computed-from = ["token", "https://rollingedition.com/concepts/llm-observability/cost"]
 
 [[concepts]]
 id = "machine-bill"
@@ -1001,6 +1115,9 @@ definition = "The number of messages a machine can route in a month is its throu
 formula = "machine capacity per month = messages per second × seconds per month × utilisation"
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
+
+[concepts.relations]
+measured-from = ["recording"]
 
 [[concepts]]
 id = "utilisation"
