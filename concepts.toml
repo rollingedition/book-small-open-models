@@ -16,7 +16,7 @@ label = "Model serving"
 id = "inbox"
 term = "inbox"
 context = "message-routing"
-definition = "Customer messages to a bank land in one support queue, which this book calls the inbox."
+definition = "In this book, the inbox is the single support queue where all of a bank's customer messages arrive before they're sent to the right team."
 section = "route-a-message"
 
 [concepts.relations]
@@ -26,7 +26,7 @@ prerequisite-of = ["router"]
 id = "router"
 term = "router"
 context = "message-routing"
-definition = "The router is the whole system: a model, a prompt, a threshold and the code that sends a message on."
+definition = "A router is the part of a system that looks at each input, such as a message or a document, and sends it to one of several handlers: a model, a processing pipeline, a team or a person."
 section = "route-a-message"
 
 [[concepts]]
@@ -34,7 +34,7 @@ id = "team"
 term = "team"
 context = "message-routing"
 aliases = ["intent"]
-definition = "A team is a label the router can return, such as `card_arrival`, and it names where a message is sent, not the people who read it."
+definition = "In this book, a team is one of the fixed labels that a customer's message can be given, such as `card_arrival`. It names where the message is sent, not the people who read it."
 section = "route-a-message"
 
 [concepts.relations]
@@ -46,7 +46,7 @@ broader = ["https://rollingedition.com/concepts/supervised-learning/label"]
 id = "support-staff"
 term = "support staff"
 context = "message-routing"
-definition = "The people who read messages are the bank's support staff, and a message the router cannot send on goes to one of them."
+definition = "Support staff, in this book, are the people at the bank who read customer messages: those sent to a team, and those the router passes to a person because it can't send them on."
 section = "route-a-message"
 
 [concepts.relations]
@@ -56,14 +56,14 @@ prerequisite-of = ["hand-off"]
 id = "banking77"
 term = "BANKING77"
 context = "natural-language-processing"
-definition = "The messages and their teams come from BANKING77, a public dataset of customer messages to a bank, published under CC BY 4.0."
+definition = "BANKING77 is a public dataset of about 13,000 customer questions to a bank, each labelled with one of 77 intents, such as reporting a lost card. It's used to train and test models that work out what a message is about."
 section = "route-a-message"
 
 [[concepts]]
 id = "rough-router"
 term = "rough router"
 context = "message-routing"
-definition = "A router is rough when its threshold is a placeholder or its model is a stand-in"
+definition = "In this book, a rough router is an early version of the program that sends each message to a team, one whose confidence cut-off is a placeholder or whose model is a stand-in."
 section = "route-a-message"
 
 [concepts.relations]
@@ -73,7 +73,7 @@ broader = ["router"]
 id = "confidence"
 term = "confidence"
 context = "message-routing"
-definition = "The confidence is a number from zero to one that says how sure the router is of that team."
+definition = "Confidence is a number from zero to one that says how sure a model is of its answer, often the probability it gives to that answer. It isn't always the real chance of being right, which has to be checked on labelled examples."
 formula = "confidence = exp(sum of log p(token))"
 section = "what-the-router-returns"
 example = "route-one-message"
@@ -86,7 +86,7 @@ contrasts-with = ["softmax"]
 id = "hand-off-flag"
 term = "hand-off flag"
 context = "message-routing"
-definition = "The hand-off flag is true when the confidence is too low to send the message on, and a person takes the message instead."
+definition = "A hand-off flag is a yes-or-no value that an automated system returns with each answer. It is true when the system's confidence is too low to act alone, and the case then goes to a person instead."
 section = "what-the-router-returns"
 example = "route-one-message"
 
@@ -99,9 +99,9 @@ id = "token"
 term = "token"
 context = "large-language-models"
 aliases = ["tokens"]
-definition = "A token is a piece of text the model reads and writes."
+definition = "A token is the unit of text a language model reads and writes: a word, part of a word or a punctuation mark, as cut by the model's tokenizer. Model limits and prices are counted in tokens."
 section = "what-the-router-returns"
-agrees = [{ book = "agent-harnesses", definition = "a token is a unit of one vocabulary, and the same text can split into different numbers of units under another" }]
+agrees = [{ book = "agent-harnesses", definition = "A token is the unit of text a language model reads and writes: a word, part of a word or a punctuation mark, as cut by the model's tokenizer. Model limits and prices are counted in tokens." }]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/semantic-search/token", "https://rollingedition.com/concepts/prompt-engineering/token"]
@@ -111,7 +111,7 @@ prerequisite-of = ["tokenizer", "truncation"]
 id = "dev-split"
 term = "dev split"
 context = "model-evaluation"
-definition = "the dev split, the training messages held back for choosing settings"
+definition = "A dev split, or validation split, is the part of a dataset used to compare versions and choose settings while a system is being built. It's kept apart from the training data and from the test split, which gives the final score."
 section = "what-the-router-returns"
 example = "count-the-splits"
 
@@ -125,7 +125,7 @@ close-to = ["https://rollingedition.com/concepts/prompt-engineering/dev-split"]
 id = "hand-off"
 term = "hand-off"
 context = "message-routing"
-definition = "A hand-off gives the message to a person who can route it"
+definition = "A hand-off is the point where an automated system passes a case to a person instead of deciding it, usually because its confidence is low or the case is outside its scope."
 section = "what-the-router-returns"
 
 [concepts.relations]
@@ -137,14 +137,14 @@ id = "selective-classification"
 term = "selective classification"
 context = "model-evaluation"
 aliases = ["reject option"]
-definition = "Letting a router say when it is unsure has a name in the research literature: selective classification, or the reject option."
+definition = "Selective classification, also called the reject option, is classification in which the model may decline to answer when it isn't confident, so that those cases can go to a person or a stronger model. It answers fewer cases, with the aim of making fewer mistakes on the ones it does answer."
 section = "what-the-router-returns"
 
 [[concepts]]
 id = "test-1001"
 term = "test_1001"
 context = "model-evaluation"
-definition = "`test_1001`, a fixed sample of 1,001 test messages"
+definition = "In this book, `test_1001` is a fixed sample of 1,001 messages from the test set, the same ones each time it is used."
 section = "ask-a-model-for-one-team"
 example = "baseline-measures"
 
@@ -155,7 +155,7 @@ part-of = ["test-split"]
 id = "greedy-decoding"
 term = "greedy decoding"
 context = "large-language-models"
-definition = "greedy decoding, which takes the most likely token at each step"
+definition = "Greedy decoding is a way of generating text from a language model: at each step it takes the single most likely next token instead of sampling. On one machine, the same prompt then nearly always gives the same output, at the cost of variety."
 section = "ask-a-model-for-one-team"
 agrees = [{ book = "language-models-from-the-ground-up", definition = "The simplest decoder is greedy: at every step, take the single likeliest token." }]
 
@@ -166,7 +166,7 @@ same-as = ["https://rollingedition.com/concepts/data-engineering/greedy-decoding
 id = "total-log-probability"
 term = "answer log-probability"
 context = "large-language-models"
-definition = "the log-probability of the answer, which is the sum of the answer's token log-probabilities"
+definition = "An answer log-probability is the logarithm of the probability that a language model gives its whole answer: the sum of the log-probabilities of the answer's tokens. It is never above zero, and the closer to zero, the more probable the model found the answer."
 section = "ask-a-model-for-one-team"
 example = "record-your-own-answers"
 agrees = [{ book = "language-models-from-the-ground-up", definition = "total log-probability, the sum of the logarithms of a text's token probabilities, where higher means likelier" }]
@@ -178,7 +178,7 @@ computed-from = ["token", "log-probability"]
 id = "hand-off-rule"
 term = "hand-off rule"
 context = "message-routing"
-definition = "`handoff(confidence, threshold)` returns true when the confidence is below the threshold, and false when it is equal to the threshold or above it."
+definition = "A hand-off rule is a condition for passing a case from an automated system to a person, for example that the model's confidence is below a set threshold."
 section = "hand-off-the-unsure-messages"
 example = "route-one-message"
 
@@ -191,7 +191,7 @@ part-of = ["router-lib", "route"]
 id = "placeholder-threshold"
 term = "placeholder threshold"
 context = "message-routing"
-definition = "A placeholder threshold has no rule behind it: it is a number that lets the rule run."
+definition = "In this book, a placeholder threshold is a confidence cut-off picked only so that the code can run, before data is used to choose a proper one."
 section = "hand-off-the-unsure-messages"
 
 [concepts.relations]
@@ -202,7 +202,7 @@ prerequisite-of = ["rough-router"]
 id = "test-40"
 term = "test_40"
 context = "model-evaluation"
-definition = "`test_40`, a fixed sample of {{out:route-recorded-answers:messages}} test messages"
+definition = "In this book, `test_40` is a small fixed sample of messages from the test set, used for quick checks."
 section = "score-the-router-on-a-fixed-sample"
 example = "route-recorded-answers"
 
@@ -213,7 +213,7 @@ part-of = ["test-1001"]
 id = "accuracy"
 term = "accuracy"
 context = "model-evaluation"
-definition = "Accuracy is the messages whose team equals the gold label, divided by all the messages in the sample."
+definition = "Accuracy is the share of predictions that match the correct label: the number right divided by the number made. It can mislead when one class is much more common, because always predicting that class scores well."
 section = "score-the-router-on-a-fixed-sample"
 example = "route-recorded-answers"
 
@@ -224,7 +224,7 @@ computed-from = ["team"]
 id = "hand-off-rate"
 term = "hand-off rate"
 context = "model-evaluation"
-definition = "Hand-off rate is the messages whose confidence is below the threshold, divided by all the messages."
+definition = "Hand-off rate is the share of cases that an automated system passes to a person instead of deciding itself, usually because its confidence is below a set threshold."
 section = "score-the-router-on-a-fixed-sample"
 example = "route-recorded-answers"
 
@@ -236,7 +236,7 @@ id = "accuracy-on-messages-not-handed-off"
 term = "accuracy on messages not handed off"
 context = "model-evaluation"
 aliases = ["accuracy on kept messages"]
-definition = "Accuracy on messages not handed off is the correct messages among those the router keeps, divided by the messages it keeps."
+definition = "Accuracy on messages not handed off is the share that an automated system gets right among the messages it handles itself, leaving out those it passes to a person. It's also called selective accuracy."
 section = "score-the-router-on-a-fixed-sample"
 example = "route-recorded-answers"
 
@@ -248,7 +248,7 @@ computed-from = ["kept-message"]
 id = "smollm2-135m-instruct"
 term = "SmolLM2-135M-Instruct"
 aliases = ["core model"]
-definition = "SmolLM2-135M-Instruct is the smallest model in the family that this book keeps, and it is the core model for the rest of the book."
+definition = "SmolLM2-135M-Instruct is a small open language model from Hugging Face with about 135 million parameters, trained to follow instructions. It's small enough to run and fine-tune on an ordinary computer, without a GPU."
 section = "show-what-a-small-model-does-first"
 example = "unconstrained-first-try"
 
@@ -262,7 +262,7 @@ id = "stand-in"
 term = "stand-in"
 context = "message-routing"
 aliases = ["Qwen3-4B-Instruct-2507"]
-definition = "This book doesn't call a hosted model, so it uses a stand-in, a larger open model: Qwen3-4B-Instruct-2507."
+definition = "In this book, the stand-in is an open model, larger than the ones the book trains, that takes the place of a commercial hosted model."
 section = "measure-the-routing-task"
 example = "baseline-measures"
 
@@ -274,7 +274,7 @@ broader = ["generative-model", "https://rollingedition.com/concepts/search-and-r
 id = "test-split"
 term = "test split"
 context = "model-evaluation"
-definition = "The test split is the source's own held-out file."
+definition = "A test split is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data."
 section = "dev-test-and-fixed-samples"
 example = "count-the-splits"
 
@@ -287,7 +287,7 @@ part-of = ["banking77"]
 id = "test-200"
 term = "test_200"
 context = "model-evaluation"
-definition = "The first 40 messages of the shuffled test sample are `test_40`, the first 200 are `test_200`, and the whole sample is `test_1001`."
+definition = "In this book, `test_200` is a fixed sample of 200 messages drawn at random from the test set."
 section = "dev-test-and-fixed-samples"
 
 [concepts.relations]
@@ -297,7 +297,7 @@ part-of = ["test-1001"]
 id = "threshold"
 term = "threshold"
 context = "message-routing"
-definition = "the threshold is the value below which a message is handed off"
+definition = "A threshold is the cut-off value that turns a score into a decision, such as sending a message to a person when the model's confidence is below 0.8. Moving it trades one cost against another, such as wrong answers against cases left to a person."
 section = "three-measures-each-with-its-denominator"
 
 [concepts.relations]
@@ -308,7 +308,7 @@ computed-from = ["dev-split"]
 id = "recording"
 term = "recording"
 context = "message-routing"
-definition = "A recording fixes the answers to one model at one revision, one prompt and one sample, so a reader who runs the same example later sees the same numbers."
+definition = "A recording is a saved set of a model's real replies, with a record of the model version and prompts that produced them. Code replays it instead of calling the model, so a run gives the same results each time at no cost."
 section = "the-baseline-from-recorded-answers"
 
 [concepts.relations]
@@ -319,7 +319,7 @@ id = "recording-manifest"
 term = "recording manifest"
 context = "message-routing"
 aliases = ["manifest"]
-definition = "The manifest names the script that made the recording, the model and its pinned revision, the hash of the prompt, the decoding settings and the seed, and the hash of the answers file."
+definition = "In this book, a recording manifest is the file kept beside saved model outputs that names the model, its revision, the settings and a hash of the prompts, so that anyone can make the recording again and compare."
 section = "the-baseline-from-recorded-answers"
 
 [concepts.relations]
@@ -330,7 +330,7 @@ same-as = ["https://rollingedition.com/concepts/data-governance/recording-manife
 id = "baseline"
 term = "baseline"
 context = "model-evaluation"
-definition = "The baseline is the stand-in's score on `test_1001`, the sample that the final comparison in chapter 10 uses."
+definition = "A baseline is a simple method, or the system already in use, scored on the same data with the same measure as anything new. The comparison shows whether the new one is worth its cost."
 section = "the-baseline-from-recorded-answers"
 example = "baseline-measures"
 
@@ -342,7 +342,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/baselin
 id = "error"
 term = "error"
 context = "model-evaluation"
-definition = "Whatever the threshold, the error is one minus accuracy"
+definition = "The error, or error rate, of a classifier is the share of its predictions that are wrong. It equals one minus the accuracy."
 section = "where-the-labels-collide"
 example = "confusions-in-the-baseline"
 
@@ -353,7 +353,7 @@ computed-from = ["accuracy"]
 id = "base-model"
 term = "base model"
 context = "fine-tuning"
-definition = "A base model is the model an adapter is trained on: a model already pretrained on a large amount of text, which you adapt to one job."
+definition = "A base model, in fine-tuning, is the model you start from: one already trained on a large amount of text, which you then adapt to one job. The adapting can change the model's own weights or train a small adapter to work beside them."
 section = "the-candidates-and-what-we-keep"
 
 [concepts.relations]
@@ -363,13 +363,13 @@ part-of = ["router"]
 [[concepts]]
 id = "smollm2"
 term = "SmolLM2"
-definition = "The first candidate is SmolLM2, a family of models published on Hugging Face."
+definition = "SmolLM2 is a family of small open language models from Hugging Face, with 135 million, 360 million and 1.7 billion parameters. They're meant to be light enough to run on a person's own device, not only in a data centre."
 section = "the-candidates-and-what-we-keep"
 
 [[concepts]]
 id = "pinned-revision"
 term = "pinned revision"
-definition = "A revision pinned by a full commit hash names one snapshot of the files"
+definition = "A pinned revision is one exact version of a repository, such as a published model's files, named by its full commit hash instead of a branch or tag. It makes sure that a later download gets the same files."
 section = "load-each-model-at-its-pinned-revision"
 applies_to = ["huggingface_hub"]
 
@@ -381,14 +381,14 @@ part-of = ["pins-file"]
 id = "pins-file"
 term = "pins file"
 aliases = ["models.toml"]
-definition = "the pins file, `examples/models.toml`, records the SHA-256 of every file the model needs from that snapshot, which the runtime checks"
+definition = "In this book, the pins file lists each model that the examples load, with its exact commit and a checksum for every file, so that a changed or damaged file is caught before it is used."
 section = "load-each-model-at-its-pinned-revision"
 
 [[concepts]]
 id = "parameter"
 term = "parameter"
 context = "large-language-models"
-definition = "A parameter is one of the numbers the model learns during training"
+definition = "A parameter is one of the numbers a model learns during training, such as a weight in a neural network. The count of parameters is the usual measure of a model's size."
 section = "load-each-model-at-its-pinned-revision"
 example = "load-both-models-offline"
 
@@ -400,7 +400,7 @@ part-of = ["adapter", "classification-head"]
 id = "layer"
 term = "layer"
 context = "large-language-models"
-definition = "a layer is one of the stacked blocks that a token passes through"
+definition = "A layer, in a neural network, is one of the stacked steps of computation that data passes through, each with its own learned weights. In a transformer, a layer usually pairs an attention step with a feed-forward network."
 section = "load-each-model-at-its-pinned-revision"
 example = "load-both-models-offline"
 
@@ -412,7 +412,7 @@ id = "router-prompt"
 term = "router prompt"
 context = "message-routing"
 aliases = ["routing prompt"]
-definition = "The router's prompt holds the 77 team names, the message and a request for the team"
+definition = "A router prompt is the text that tells a language model to pick where a message should go. It holds the list of possible destinations, such as support teams, the message itself and a request for one of them."
 section = "measure-what-one-message-costs"
 example = "count-prompt-tokens"
 
@@ -425,7 +425,7 @@ prerequisite-of = ["raw-form"]
 id = "tokenizer"
 term = "tokenizer"
 context = "large-language-models"
-definition = "The tokenizer turns the prompt's text into tokens, the units a model reads."
+definition = "A tokenizer is the fixed procedure that cuts text into tokens, the units a language model reads, and turns the model's output back into text. Models use different ones, so the same text can give different token counts."
 section = "measure-what-one-message-costs"
 example = "count-prompt-tokens"
 
@@ -436,7 +436,7 @@ same-as = ["https://rollingedition.com/concepts/prompt-engineering/tokenizer"]
 [[concepts]]
 id = "classifier"
 term = "classifier"
-definition = "A classifier reads the message once and returns a score for each team."
+definition = "A classifier is a model that assigns an input to one of a fixed set of categories, usually by scoring each one and taking the highest. Unlike a model that writes free text, it can't answer outside the list."
 section = "measure-what-one-message-costs"
 example = "count-forward-passes"
 
@@ -447,7 +447,7 @@ contrasts-with = ["generative-model"]
 id = "generative-model"
 term = "generative model"
 context = "large-language-models"
-definition = "A generative model reads the prompt once and then writes its answer one token at a time, and each token it writes, the end token included, is one pass through the network."
+definition = "A generative model is a model that produces new content, such as text or images, in the style of its training data. A generative language model writes its answer a token at a time, where a classifier only picks from fixed labels."
 section = "measure-what-one-message-costs"
 example = "count-forward-passes"
 
@@ -460,7 +460,7 @@ id = "forward-pass"
 term = "forward pass"
 context = "large-language-models"
 aliases = ["forward passes"]
-definition = "the forward passes, each one call of the network"
+definition = "A forward pass is one run of input through a neural network to get its output, without changing its weights. A language model usually makes one for each token it writes, so longer replies take longer."
 section = "measure-what-one-message-costs"
 example = "count-forward-passes"
 
@@ -471,7 +471,7 @@ prerequisite-of = ["generative-model"]
 id = "median"
 term = "median"
 context = "model-evaluation"
-definition = "The median here is the lower of the two middle values, so it is a whole number of tokens."
+definition = "The median is the middle value of a sorted list, with half the values on each side. When the count is even there are two middle values, and it's usually their average, though some tools return the lower one."
 section = "measure-what-one-message-costs"
 example = "count-prompt-tokens"
 
@@ -484,7 +484,7 @@ id = "raw-form"
 term = "raw form"
 context = "large-language-models"
 aliases = ["raw prompt"]
-definition = "The raw form passes the router prompt's text to the model as it stands."
+definition = "In this book, the raw form is the prompt's text passed to the model exactly as written, without the markers that a chat template adds around each message."
 section = "the-prompt-settled-before-any-recording"
 example = "constrained-decode-135m"
 
@@ -495,7 +495,7 @@ contrasts-with = ["chat-form"]
 id = "chat-form"
 term = "chat form"
 context = "large-language-models"
-definition = "The chat form wraps the router prompt's text in the model's chat template, which adds a default system prompt."
+definition = "The chat form, in this book, is a prompt wrapped in the model's chat template, the markers for system, user and assistant turns that the model was tuned on, as opposed to the same text sent plain."
 section = "the-prompt-settled-before-any-recording"
 example = "constrained-decode-135m-chat"
 applies_to = ["transformers"]
@@ -509,7 +509,7 @@ id = "free-decoding"
 term = "free decoding"
 context = "large-language-models"
 aliases = ["unconstrained decoding"]
-definition = "the model decoded freely: greedy, taking the highest-scoring token at each step, as in this chapter, but with no mask on the tokens it could pick"
+definition = "Free decoding, or unconstrained decoding, is generating text from a language model with no limit on which token it may pick next. Constrained decoding, by contrast, blocks tokens that would break a required format, such as a JSON schema."
 section = "why-free-text-fails"
 
 [concepts.relations]
@@ -520,7 +520,7 @@ contrasts-with = ["prefix-allowed-tokens-fn"]
 [[concepts]]
 id = "router-lib"
 term = "router_lib"
-definition = "`router_lib`, the book's shared module"
+definition = "In this book, `router_lib` is the Python module that holds the code shared by the examples."
 section = "a-token-trie-allows-only-team-names"
 
 [concepts.relations]
@@ -531,7 +531,7 @@ id = "token-trie"
 term = "trie"
 context = "natural-language-processing"
 aliases = ["token trie"]
-definition = "a trie: a tree whose paths spell out each team's tokens, with the team's index at the node where its path ends"
+definition = "A trie is a tree that stores a set of sequences by their shared beginnings: each branch is one letter or token, and each path spells out an entry. At any point on a path, the branches show what may come next."
 section = "a-token-trie-allows-only-team-names"
 example = "constrained-decode-135m"
 
@@ -543,7 +543,7 @@ part-of = ["https://rollingedition.com/concepts/document-parsing/constrained-dec
 id = "prefix-allowed-tokens-fn"
 term = "prefix_allowed_tokens_fn"
 context = "large-language-models"
-definition = "Transformers applies the rule through a callback, `prefix_allowed_tokens_fn`, which returns the allowed tokens for each position."
+definition = "`prefix_allowed_tokens_fn` is an argument for text generation in Hugging Face's transformers library: a function you write that is given the tokens so far and returns the ones allowed next. It's used to force output into a fixed format."
 section = "a-token-trie-allows-only-team-names"
 example = "constrained-decode-135m"
 applies_to = ["transformers"]
@@ -558,7 +558,7 @@ id = "end-of-answer-token"
 term = "end-of-answer token"
 context = "large-language-models"
 aliases = ["<|im_end|>"]
-definition = "The end-of-answer token is the model's `<|im_end|>`, which is also its pad token (id 2)."
+definition = "An end-of-answer token, often called an end-of-sequence token, is a special token that a chat model writes when its reply is finished, such as `<|im_end|>`. The program generating the text stops when it appears."
 section = "a-token-trie-allows-only-team-names"
 
 [concepts.relations]
@@ -568,7 +568,7 @@ part-of = ["token-trie"]
 id = "label-scoring"
 term = "label scoring"
 context = "large-language-models"
-definition = "For each team, label scoring sums the log-probability of the team's tokens after the prompt, where a log-probability is the logarithm of the probability the model gives a token."
+definition = "Label scoring is a way to classify with a language model without letting it write freely. For each allowed label, add up the log-probabilities that the model gives that label's tokens after the prompt, then pick the label with the best total."
 section = "why-the-prior-wins"
 example = "label-scoring-prior"
 
@@ -580,7 +580,7 @@ contrasts-with = ["classification-head", "https://rollingedition.com/concepts/do
 id = "log-probability"
 term = "log-probability"
 context = "large-language-models"
-definition = "a log-probability is the logarithm of the probability the model gives a token"
+definition = "A log-probability is the logarithm of a probability: zero for something certain, and further below zero the less likely it is. A language model's log-probabilities for the tokens of a text can be added up, where the probabilities themselves would have to be multiplied."
 section = "why-the-prior-wins"
 
 [concepts.relations]
@@ -590,7 +590,7 @@ prerequisite-of = ["label-scoring"]
 id = "top-team"
 term = "top team"
 context = "message-routing"
-definition = "The team with the highest sum is the model's top team for the message."
+definition = "In this book, the top team is the team with the highest total score for a message, and so the model's first choice for where to send it."
 section = "why-the-prior-wins"
 example = "label-scoring-prior"
 
@@ -602,7 +602,7 @@ broader = ["team"]
 id = "prior"
 term = "prior"
 context = "large-language-models"
-definition = "If the top team is the same for every message, the score is the model's prior and says little about any one message."
+definition = "A prior is the probability that a model gives each possible answer before it looks at the particular input, often close to how common each was in training. A classifier that gives nearly the same answer whatever it's shown is reporting its prior, not evidence from the input."
 section = "why-the-prior-wins"
 example = "label-scoring-prior"
 
@@ -615,7 +615,7 @@ id = "classification-head"
 term = "classification head"
 context = "fine-tuning"
 aliases = ["score head", "classifier head"]
-definition = "A classification head works differently from the stand-in: it keeps the language model's layers but its output layer, and in its place adds one output layer with 77 outputs, one for each team."
+definition = "A classification head is an output layer with one output for each class, added to a pretrained model in place of its original output layer. It turns a general model into a classifier that gives each class a score."
 section = "a-head-that-scores-the-teams"
 
 [concepts.relations]
@@ -627,7 +627,7 @@ broader = ["https://rollingedition.com/concepts/deep-learning/output-layer"]
 id = "softmax"
 term = "softmax"
 context = "large-language-models"
-definition = "Softmax turns the scores into 77 probabilities that sum to one."
+definition = "Softmax is a function that turns a list of scores into probabilities: it raises e to the power of each score, then divides each result by their total, so the probabilities are positive and sum to one. A higher score always gets a higher probability."
 section = "a-head-that-scores-the-teams"
 wikidata = "Q7554146"
 
@@ -639,7 +639,7 @@ computed-from = ["classification-head"]
 id = "confidence"
 term = "confidence"
 context = "fine-tuning"
-definition = "In this chapter, the confidence is the softmax probability of the chosen team."
+definition = "The confidence of a classification head is the softmax probability of the class it picks, so it's high when that class scores well above the others. It isn't the chance that the answer is right, which has to be checked on labelled examples."
 section = "a-head-that-scores-the-teams"
 
 [concepts.relations]
@@ -650,7 +650,7 @@ contrasts-with = ["message-routing/confidence"]
 id = "full-fine-tuning"
 term = "full fine-tuning"
 context = "fine-tuning"
-definition = "Full fine-tuning changes every weight in the base model."
+definition = "Full fine-tuning is further training of an already trained model in which every weight may change. It needs more memory than methods such as LoRA, which train a small add-on and leave the original weights alone."
 section = "adapters-train-a-small-part-of-the-model"
 
 [concepts.relations]
@@ -662,7 +662,7 @@ id = "lora"
 term = "LoRA"
 context = "fine-tuning"
 aliases = ["low-rank adaptation"]
-definition = "The paper that introduced LoRA, Hu et al. (2021), says it freezes the pre-trained weights and injects trainable low-rank matrices into the layers of the Transformer. In this book, the trained LoRA matrices are the adapter."
+definition = "LoRA, low-rank adaptation, is a way to fine-tune a large model cheaply: the original weights stay frozen, and training changes only small added matrices beside some of them. The result is a small file that can be stored and swapped separately from the model."
 section = "adapters-train-a-small-part-of-the-model"
 wikidata = "Q130145067"
 
@@ -676,7 +676,7 @@ id = "adapter"
 term = "adapter"
 context = "fine-tuning"
 aliases = ["LoRA adapter"]
-definition = "In this book, the trained LoRA matrices are the adapter."
+definition = "An adapter is a small set of weights trained on top of a frozen model to fit it to a task, and stored separately from it. In LoRA, the adapter is the pairs of small matrices whose products are added to the model's own weights."
 section = "adapters-train-a-small-part-of-the-model"
 
 [concepts.relations]
@@ -686,7 +686,7 @@ part-of = ["lora", "router"]
 id = "lora-rank"
 term = "LoRA rank"
 context = "fine-tuning"
-definition = "The rank, `r`, is the inner size of each added matrix, and it is kept small."
+definition = "LoRA rank is the inner size of each pair of small matrices that LoRA fine-tuning adds beside a model's frozen weight matrices, the dimension that the two have in common. A higher rank gives the model more room to change, at the cost of more memory and storage."
 section = "adapters-train-a-small-part-of-the-model"
 
 [concepts.relations]
@@ -696,7 +696,7 @@ part-of = ["lora"]
 id = "lora-alpha"
 term = "lora_alpha"
 context = "fine-tuning"
-definition = "`lora_alpha` sets how strongly the update counts"
+definition = "`lora_alpha` is a setting in LoRA fine-tuning that scales how strongly the small trained update counts when it is added to the original weights. Usually the update is multiplied by `lora_alpha` divided by the LoRA rank, the inner size of the added matrices."
 formula = "self.scaling[adapter_name] = lora_alpha / r"
 section = "adapters-train-a-small-part-of-the-model"
 applies_to = ["peft"]
@@ -709,7 +709,7 @@ implemented-by = [{ to = "peft", versions = ">=0.21" }]
 id = "uniform-guess"
 term = "uniform guess"
 context = "model-evaluation"
-definition = "A uniform guess gives each team the same probability, one in 77, so its loss is the natural log of 77."
+definition = "A uniform guess is a prediction that gives every possible answer the same probability, as if the model knew nothing. Its cross-entropy loss, the natural log of the number of options, is a baseline that any trained model should beat."
 section = "thirty-steps-are-not-enough"
 
 [concepts.relations]
@@ -720,7 +720,7 @@ id = "banking77-lora-v1"
 term = "banking77-lora-v1"
 context = "fine-tuning"
 aliases = ["recorded adapter", "human-labelled adapter"]
-definition = "The working router uses `banking77-lora-v1`: the adapter from the full recorded run, version 1, written by `recordings/lora_full.py`."
+definition = "In this book, `banking77-lora-v1` is the small set of fine-tuned weights, a LoRA adapter and its output layer, that turns the base model into the router's classifier. It was trained on customer messages that people had labelled."
 section = "use-the-recorded-adapter"
 example = "lora-recorded-adapter"
 
@@ -732,7 +732,7 @@ contrasts-with = ["banking77-distilled-v1"]
 id = "poorly-calibrated"
 term = "poorly calibrated"
 context = "model-evaluation"
-definition = "Guo et al. (2017) report that their networks are \"poorly calibrated\", meaning their confidence does not match how often they are right."
+definition = "A poorly calibrated model is one whose confidence doesn't match how often it is right. Of the answers it gives at 90% confidence, for example, only 70% may be correct, so the number can't be read as the chance that an answer is right."
 section = "choose-the-threshold-on-dev"
 example = "calibration-bands-on-dev"
 
@@ -745,7 +745,7 @@ id = "distillation"
 term = "distillation"
 context = "fine-tuning"
 aliases = ["knowledge distillation"]
-definition = "Distillation trains a small model to reproduce a large one."
+definition = "Distillation is a way of training a small model, the student, on the outputs of a larger one, the teacher. The aim is a small model that answers much as the large one does and costs less to run."
 section = "what-distillation-copies"
 wikidata = "Q74253442"
 
@@ -757,14 +757,14 @@ prerequisite-of = ["banking77-distilled-v1"]
 id = "soft-targets"
 term = "soft targets"
 context = "fine-tuning"
-definition = "Hinton, Vinyals and Dean's paper, which gave distillation its name, proposed training a small model on the probabilities that a large model gives every class, as soft targets (Hinton et al., 2015, arXiv:1503.02531)."
+definition = "Soft targets are training labels that give a probability for every class instead of naming one right class. In distillation, a large model produces them and a small model is trained to match them, so it also learns how likely the large one found the other classes."
 section = "what-distillation-copies"
 
 [[concepts]]
 id = "greedy-answer"
 term = "greedy answer"
 context = "large-language-models"
-definition = "Here the teacher's greedy answer plays the part of the mode: it is the one team the teacher returns for each message."
+definition = "A greedy answer is the text a language model gives when it always takes its most probable next token, with no random sampling. On one machine the same prompt then gives the same answer, or nearly so, every time, but the answer can differ on another machine."
 section = "what-distillation-copies"
 
 [concepts.relations]
@@ -775,7 +775,7 @@ computed-from = ["greedy-decoding"]
 id = "open-weights-licence"
 term = "open-weights licence"
 aliases = ["open-weights license"]
-definition = "An open-weights licence such as Apache-2.0 governs the model's files"
+definition = "An open-weights licence sets the terms on which anyone may download, run and change a model's trained weights. It doesn't by itself mean that the training data or code is open."
 section = "a-teacher-whose-terms-allow-it"
 
 [concepts.relations]
@@ -786,7 +786,7 @@ id = "banking77-distilled-v1"
 term = "banking77-distilled-v1"
 context = "fine-tuning"
 aliases = ["student adapter"]
-definition = "The student's adapter is `banking77-distilled-v1`."
+definition = "In this book, `banking77-distilled-v1` is a small set of fine-tuned weights, an adapter that sorts a bank's customer messages by team. Its training labels came from a larger model, not from people."
 section = "train-the-student-on-the-teachers-labels"
 example = "student-recorded-adapter"
 
@@ -799,7 +799,7 @@ part-of = ["https://rollingedition.com/concepts/search-and-recommendation/studen
 id = "teacher-recording"
 term = "teacher's recording"
 context = "fine-tuning"
-definition = "the teacher's recording, `teacher-labels/manifest.json`, which names the teacher's model and version, its settings and the rows it labelled"
+definition = "The teacher's recording, in this book, is the saved set of labels that a large model, the teacher, gave the messages that a smaller model is trained on. Its manifest names the teacher, its version, its settings and the rows it labelled."
 section = "train-the-student-on-the-teachers-labels"
 
 [concepts.relations]
@@ -809,7 +809,7 @@ broader = ["recording"]
 id = "agreement-with-teacher"
 term = "agreement with the teacher"
 context = "model-evaluation"
-definition = "Agreement with the teacher says how much of the teacher the student has learned, whether the teacher is right or wrong."
+definition = "Agreement with the teacher is the share of inputs on which a small model, the student, gives the same answer as the larger model it was trained to imitate. It measures imitation, not correctness, since the teacher can be wrong."
 section = "measure-agreement-not-only-accuracy"
 example = "student-recorded-adapter"
 
@@ -822,7 +822,7 @@ id = "banking77-gold-1000-v1"
 term = "banking77-gold-1000-v1"
 context = "fine-tuning"
 aliases = ["gold-label control"]
-definition = "The control, `banking77-gold-1000-v1`, is the student's recipe trained on gold labels, and its rows are the rows the teacher labelled."
+definition = "In this book, `banking77-gold-1000-v1` is a small model trained on 1,000 customer messages with their correct labels. It's the control for the distilled model, which was trained in the same way on the same messages with a larger model's labels, so the labels are the only difference between the two."
 section = "measure-agreement-not-only-accuracy"
 example = "student-vs-gold-control"
 
@@ -835,7 +835,7 @@ id = "teacher-agreement-with-gold"
 term = "teacher's agreement with gold"
 context = "model-evaluation"
 aliases = ["teacher agreement"]
-definition = "The teacher's agreement with gold on the training rows, measured above, is the share of the teacher's training labels that are right."
+definition = "The teacher's agreement with gold is the share of a teacher model's labels that match the correct ones. When a small model is trained on the teacher's labels, it shows how much of the training data is labelled right."
 section = "when-the-teacher-is-wrong"
 example = "teacher-agreement"
 
@@ -848,7 +848,7 @@ id = "quantization"
 term = "quantization"
 context = "fine-tuning"
 aliases = ["quantizing"]
-definition = "Quantizing a layer's weights to int8 stores each of them as an 8-bit integer, with a scale that maps the integers back to approximate float values."
+definition = "Quantization stores a model's numbers at lower precision, for example as 8-bit integers instead of 32-bit floats, with a scale to convert them back approximately. The model becomes smaller and its answers can change a little. Whether it also runs faster depends on the machine."
 section = "one-call-to-quantize-the-linear-layers"
 example = "int8-layers-and-bytes"
 
@@ -860,7 +860,7 @@ id = "linear-layer"
 term = "linear layer"
 context = "large-language-models"
 aliases = ["nn.Linear"]
-definition = "A linear layer is a weight matrix that maps one vector to another."
+definition = "A linear layer is a part of a neural network that multiplies a list of numbers by a matrix of learned weights to give a new list. A language model has many of them, and they hold most of its weights."
 section = "one-call-to-quantize-the-linear-layers"
 example = "int8-layers-and-bytes"
 
@@ -872,7 +872,7 @@ part-of = ["router"]
 id = "quantization-scale"
 term = "quantization scale"
 context = "fine-tuning"
-definition = "a scale that maps the integers back to approximate float values"
+definition = "A quantization scale is the number that turns a weight stored as a small integer back into an approximation of its original value, by multiplying the two. A group of weights usually shares one scale, so storing it costs little."
 section = "one-call-to-quantize-the-linear-layers"
 
 [concepts.relations]
@@ -882,7 +882,7 @@ part-of = ["quantization"]
 id = "per-row-scale"
 term = "per-row scale"
 context = "fine-tuning"
-definition = "A per-row scale lets each output row use the full range of the 8-bit integers for its own weights."
+definition = "A per-row scale, in quantization, is a separate multiplier for each row of a weight matrix, which turns that row's stored integers back into approximate values. Rows of small weights are then rounded less coarsely than with one scale for the whole matrix."
 section = "one-call-to-quantize-the-linear-layers"
 
 [concepts.relations]
@@ -893,7 +893,7 @@ id = "int8-weight-only-config"
 term = "Int8WeightOnlyConfig"
 context = "fine-tuning"
 aliases = ["weight-only int8", "int8 weight-only quantization"]
-definition = "The scheme is torchao's `Int8WeightOnlyConfig`, which the torchao source at v0.18.0 describes as \"int8 weight-only symmetric per-channel quantization to linear layers\"."
+definition = "`Int8WeightOnlyConfig` is a configuration in torchao, a PyTorch library for quantizing models, that stores the weights of a model's linear layers as 8-bit integers. The values that the layers compute stay in floating point, so only the weights are rounded."
 section = "one-call-to-quantize-the-linear-layers"
 applies_to = ["torchao"]
 
@@ -906,7 +906,7 @@ id = "int8-copy"
 term = "int8 copy"
 context = "fine-tuning"
 aliases = ["banking77-lora-v1-int8"]
-definition = "The int8 copy, named `banking77-lora-v1-int8` in the recordings, is the model the helper returns: a derived model built from the adapter, not a second adapter."
+definition = "In this book, the int8 copy is the fine-tuned model with the weights of its internal linear layers stored as 8-bit integers instead of 32-bit numbers. Those weights take less space, and the copy may give different answers."
 section = "one-call-to-quantize-the-linear-layers"
 example = "int8-layers-and-bytes"
 
@@ -919,7 +919,7 @@ id = "merge"
 term = "merging"
 context = "fine-tuning"
 aliases = ["merge", "merge_and_unload"]
-definition = "Merging folds the adapter's update into the base weights, so each layer is one weight matrix, quantized once, and the layer count describes the router."
+definition = "Merging, for a fine-tuned model, means adding a small trained adapter's changes into the base model's own weights. The result is one ordinary model that runs without the adapter's extra step and can be stored or compressed as usual."
 section = "one-call-to-quantize-the-linear-layers"
 applies_to = ["peft"]
 
@@ -932,7 +932,7 @@ computed-from = ["adapter", "base-model"]
 id = "changed-prediction-count"
 term = "changed-prediction count"
 context = "model-evaluation"
-definition = "The changed-prediction count uses the same 200 messages and asks a question the three measures do not: did the two copies agree on each one?"
+definition = "A changed-prediction count is the number of test items on which two versions of a model, such as before and after compression, give different answers. It shows changes that an unchanged accuracy can hide."
 section = "count-the-predictions-that-change"
 example = "int8-changed-predictions"
 
@@ -944,7 +944,7 @@ measured-from = ["int8-copy", "test-200"]
 id = "route"
 term = "route"
 context = "model-serving"
-definition = "A route is a function that a web framework calls when a request arrives at a path with a method."
+definition = "A route, in a web application, is the rule that ties an HTTP method and path, such as `POST /route`, to the function that answers it. The web framework matches each request to a route, runs its function and sends back the result."
 section = "one-route-that-returns-the-hand-off"
 example = "serve-route-testclient"
 
@@ -957,7 +957,7 @@ id = "intra-op-threads"
 term = "intra-op threads"
 context = "model-serving"
 aliases = ["set_num_threads"]
-definition = "The `set_num_threads` setting covers the threads used inside one operation, the intra-op threads the documentation names."
+definition = "Intra-op threads are the CPU threads that share the work inside a single operation, such as one large matrix multiplication. PyTorch sets their number separately from inter-op threads, which run different operations at the same time."
 section = "load-the-model-once-at-startup"
 applies_to = ["torch"]
 
@@ -970,7 +970,7 @@ id = "truncation"
 term = "truncation"
 context = "natural-language-processing"
 aliases = ["max_length"]
-definition = "A message longer than 128 tokens is cut at 128 before the model reads it."
+definition = "Truncation is cutting a text to a maximum number of tokens before a model reads it. It keeps every input within a set limit, but whatever is cut off has no effect on the answer, even if it mattered."
 section = "reject-what-the-route-cannot-score"
 example = "truncation-count"
 
@@ -978,7 +978,7 @@ example = "truncation-count"
 id = "adapter-version"
 term = "adapter version"
 context = "message-routing"
-definition = "The version the route reports is the suffix of the adapter's name."
+definition = "An adapter version is the identifier of one trained release of an adapter, the small set of weights that fine-tuning adds to a base model. Recording it with each prediction shows which weights produced the result."
 section = "what-goes-wrong-in-production"
 
 [concepts.relations]
@@ -988,7 +988,7 @@ computed-from = ["fine-tuning/adapter"]
 id = "spawned-worker"
 term = "spawned worker"
 context = "model-serving"
-definition = "A spawned worker is a new Python process."
+definition = "A spawned worker is a helper process that starts as a fresh Python interpreter rather than a copy of its parent. It doesn't get what the parent already holds in memory, so it has to import its modules and load its data again."
 section = "what-goes-wrong-in-production"
 applies_to = ["uvicorn"]
 
@@ -999,7 +999,7 @@ implemented-by = [{ to = "uvicorn" }]
 id = "hand-off-watch"
 term = "hand-off watch"
 context = "model-evaluation"
-definition = "A watch needs three things, a window, a baseline and a rule for when a window has moved too far from the baseline."
+definition = "In this book, the hand-off watch is a monitor that compares the share of messages passed to a person in each period with a baseline, and flags a period that has moved too far from it."
 section = "watch-the-hand-off-rate"
 example = "handoff-windows"
 
@@ -1010,7 +1010,7 @@ measured-from = ["hand-off-rate"]
 id = "dev-baseline"
 term = "dev baseline"
 context = "model-evaluation"
-definition = "The baseline is the hand-off rate on the dev split at the adapter's threshold."
+definition = "In this book, the dev baseline is the share of messages that the model passes to a person, measured on the development data, which later shares are compared with."
 section = "watch-the-hand-off-rate"
 example = "handoff-windows"
 
@@ -1023,7 +1023,7 @@ part-of = ["hand-off-watch"]
 id = "drift"
 term = "drift"
 context = "model-evaluation"
-definition = "A window's hand-off rate drifts when it is more than a stated number of points from the baseline, in either direction."
+definition = "Drift is a change over time in a model's inputs or behaviour, away from the conditions it was tested in. It's often caught by comparing a measure, such as the share of low-confidence answers, with an earlier level of the same measure."
 section = "watch-the-hand-off-rate"
 example = "handoff-windows"
 
@@ -1036,7 +1036,7 @@ id = "handed-off-sample"
 term = "sample of handed-off messages"
 context = "model-evaluation"
 aliases = ["handed-off sample"]
-definition = "A person would label a sample of the handed-off messages, drawn with a fixed seed, and the labels would say which team the person chooses for each."
+definition = "In this book, the sample of handed-off messages is a random selection of the messages that the system passed to people, each with the right answer added by a person, to see how often the model would have been right on them."
 section = "sample-handed-off-messages-for-people"
 
 [concepts.relations]
@@ -1047,7 +1047,7 @@ measured-from = ["hand-off"]
 id = "kept-message"
 term = "kept message"
 context = "message-routing"
-definition = "The keeps are the messages whose teams the route returned"
+definition = "In this book, a kept message is one that the small model routes by itself, because its confidence is high enough, instead of passing it to a person."
 section = "sample-handed-off-messages-for-people"
 
 [concepts.relations]
@@ -1057,7 +1057,7 @@ contrasts-with = ["hand-off"]
 id = "kept-message-sample"
 term = "kept-message sample"
 context = "model-evaluation"
-definition = "The check on kept messages is a second sample, drawn in the same way, and it is not a by-product of the sample of handed-off messages."
+definition = "In this book, the kept-message sample is a random sample of the messages that the small model routed by itself, checked by a person to see how often it was right."
 section = "sample-handed-off-messages-for-people"
 
 [concepts.relations]
@@ -1068,7 +1068,7 @@ contrasts-with = ["handed-off-sample"]
 id = "suggestion"
 term = "suggestion"
 context = "message-routing"
-definition = "The recorded answer of the stand-in, Qwen3-4B-Instruct-2507, may travel with a handed-off message as a suggestion, labelled as the stand-in's, and the person decides whether to use it."
+definition = "A suggestion is a model's answer shown to a person who makes the final decision, labelled as coming from the model. The person may use it or set it aside."
 section = "fall-back-to-a-person"
 example = "fallback-to-larger-model"
 
@@ -1078,7 +1078,7 @@ computed-from = ["stand-in", "recording"]
 [[concepts]]
 id = "version-check"
 term = "version check"
-definition = "The version check pins the SHA-256 of each adapter's `manifest.json` in `examples/adapter-pins.json`, checks the output files and LoRA settings against the manifest, and `make_app` refuses to build on any mismatch or a moved base pin."
+definition = "In this book, the version check compares a fine-tuned model's files and settings with the record made when it was trained, and stops the application from starting if any of them differ."
 section = "the-decisions-this-chapter-made"
 example = "adapter-manifest-check"
 
@@ -1088,7 +1088,7 @@ computed-from = ["adapter", "pinned-revision"]
 [[concepts]]
 id = "hosted-bill"
 term = "hosted bill"
-definition = "A hosted model's monthly bill is the number of messages times what one message costs, and one message costs its input tokens at the input price plus its output tokens at the output price."
+definition = "In this book, the hosted bill is what it costs to use a model on a provider's machines for a month. It's the number of messages times the cost of one: its input tokens at the input price plus its output tokens at the output price."
 formula = "hosted cost per month = messages × (input tokens × input price + output tokens × output price)"
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
@@ -1099,7 +1099,7 @@ computed-from = ["token", "https://rollingedition.com/concepts/llm-observability
 [[concepts]]
 id = "machine-bill"
 term = "machine bill"
-definition = "A machine's monthly bill is its hours times its hourly rate."
+definition = "In this book, the machine bill is what it costs to keep a machine for a month to run your own model: its hours times its hourly rate. It's the same whether the machine is busy or idle."
 formula = "machine cost per month = hours × machine cost per hour"
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
@@ -1111,7 +1111,7 @@ contrasts-with = ["hosted-bill"]
 id = "machine-capacity"
 term = "machine capacity"
 aliases = ["machine capacity per month", "capacity"]
-definition = "The number of messages a machine can route in a month is its throughput, in messages per second, times the seconds in a month, times its utilisation"
+definition = "Machine capacity is the amount of work one machine can be expected to do in a period: its throughput, such as requests per second, times the seconds in the period, times the share of time it's kept busy. It shows how many machines a workload needs."
 formula = "machine capacity per month = messages per second × seconds per month × utilisation"
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
@@ -1123,7 +1123,7 @@ measured-from = ["recording"]
 id = "utilisation"
 term = "utilisation"
 aliases = ["utilization"]
-definition = "utilisation, which is the share of the month it is busy"
+definition = "Utilisation is the share of its paid time that a machine, such as a rented server, spends doing work. The lower it is, the more each unit of work costs."
 section = "count-the-bill-and-the-machine"
 example = "monthly-bill-from-labelled-inputs"
 
@@ -1133,7 +1133,7 @@ part-of = ["machine-capacity"]
 [[concepts]]
 id = "machine-cost-per-message"
 term = "machine cost per message"
-definition = "The machine's cost per message at capacity is its fixed bill divided by its capacity"
+definition = "The machine cost per message is what each message costs on a machine with a fixed price: the price for a period divided by the messages handled in it. It's lowest when the machine is as busy as it can be."
 section = "know-the-break-even"
 example = "monthly-bill-from-labelled-inputs"
 
@@ -1143,7 +1143,7 @@ computed-from = ["machine-bill", "machine-capacity"]
 [[concepts]]
 id = "break-even"
 term = "break-even"
-definition = "The break-even is the volume at which the hosted model's monthly bill and the machine's are equal."
+definition = "The break-even is the volume at which two options cost the same, such as a hosted model paid per request and a machine rented at a fixed price. Below it, paying per request is cheaper, and above it the fixed price is."
 formula = "break-even messages per month = machine bill per month ÷ hosted price per message"
 section = "know-the-break-even"
 example = "break-even-from-recorded-ratio"
